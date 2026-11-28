@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Paleta inspirada en la identidad visual de Banco Pichincha -->
+    <color name="pichincha_amarillo">#FFD100</color>
+    <color name="pichincha_amarillo_oscuro">#F0C000</color>
+    <color name="pichincha_azul">#0B2A5B</color>
+    <color name="pichincha_azul_medio">#1B3F73</color>
+    <color name="pichincha_azul_claro">#1B75BB</color>
+
+    <!-- Textos -->
+    <color name="texto_principal">#12233F</color>
+    <color name="texto_secundario">#5C6B80</color>
+    <color name="texto_sobre_amarillo">#0B2A5B</color>
+
+    <!-- Superficies y bordes -->
+    <color name="fondo_suave">#F5F7FA</color>
+    <color name="fondo_amarillo_suave">#FFF9DB</color>
+    <color name="borde_amarillo">#FFE58A</color>
+    <color name="borde_tarjeta">#E2E7ED</color>
+    <color name="gris_icono">#5C6B80</color>
+    <color name="rojo_error">#B3261E</color>
+</resources>

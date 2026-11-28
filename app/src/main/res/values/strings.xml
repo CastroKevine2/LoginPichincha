@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Banco Pichincha</string>
+
+    <!-- Pantalla principal -->
+    <string name="logo_banco">BANCO PICHINCHA</string>
+    <string name="version_app">Versión: 9.5.0</string>
+    <string name="aviso_seguridad">Cuida tus contraseñas, no las compartas con nadie.</string>
+    <string name="metodo_usuario">Usuario y\ncontraseña</string>
+    <string name="metodo_huella">Huella /\nFace ID</string>
+    <string name="metodo_pin">Pin de\n6 dígitos</string>
+    <string name="accion_ubicacion">Ubícanos</string>
+    <string name="accion_clave">Clave\ndigital</string>
+    <string name="accion_llamada">Llámanos</string>
+    <string name="otro_usuario">¿Ingresar con otro usuario?</string>
+    <string name="seguridad_titulo">Tu seguridad es primero</string>
+    <string name="seguridad_detalle">Nunca compartas tus claves. El banco no te las pedirá por correo ni por teléfono.</string>
+
+    <!-- Pantalla de formulario -->
+    <string name="login_titulo">Iniciar sesión</string>
+    <string name="login_subtitulo">Ingresa con tu usuario y contraseña</string>
+    <string name="hint_usuario">Cédula / Usuario</string>
+    <string name="hint_password">Contraseña</string>
+    <string name="recordar_usuario">Recordar mi usuario</string>
+    <string name="olvido_password">¿Olvidaste tu contraseña?</string>
+    <string name="ingresar">Ingresar</string>
+    <string name="registrarme">¿No tienes usuario? Regístrate</string>
+    <string name="aviso_academico">Diseño académico. No se envían datos reales.</string>
+    <string name="conexion_segura">Conexión segura</string>
+    <string name="legal">Banco Pichincha · Diseño con fines académicos</string>
+    <string name="error_usuario">Ingresa tu cédula o usuario</string>
+    <string name="error_password">Ingresa tu contraseña</string>
+    <string name="ingreso_simulado">Ingreso simulado correctamente</string>
+    <string name="funcion_no_implementada">Función demostrativa: no se conecta con el banco</string>
+
+    <!-- Accesibilidad -->
+    <string name="desc_logo">Logotipo de Banco Pichincha</string>
+    <string name="desc_ilustracion">Ilustración de personas usando una aplicación bancaria móvil</string>
+    <string name="desc_usuario">Acceso con usuario y contraseña</string>
+    <string name="desc_huella">Acceso con huella o Face ID</string>
+    <string name="desc_pin">Acceso con pin de seis dígitos</string>
+    <string name="desc_ubicacion">Ubicaciones del banco</string>
+    <string name="desc_clave">Clave digital</string>
+    <string name="desc_llamada">Llamar al banco</string>
+    <string name="desc_atras">Volver</string>
+</resources>

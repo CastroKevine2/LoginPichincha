@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Ajustes para tablets y pantallas de mayor resolución (>= 600dp de ancho) -->
+    <dimen name="margen_horizontal">48dp</dimen>
+    <dimen name="margen_superior">48dp</dimen>
+    <dimen name="margen_inferior">48dp</dimen>
+    <dimen name="espacio_entre_bloques">36dp</dimen>
+
+    <dimen name="logo_tamano">56dp</dimen>
+    <dimen name="logo_texto">28sp</dimen>
+    <dimen name="version_texto">16sp</dimen>
+
+    <dimen name="hero_max_ancho">560dp</dimen>
+    <dimen name="seguridad_texto">16sp</dimen>
+
+    <dimen name="tarjeta_metodo_min_alto">190dp</dimen>
+    <dimen name="icono_metodo">54dp</dimen>
+    <dimen name="metodo_texto">17sp</dimen>
+
+    <dimen name="icono_rapido">38dp</dimen>
+    <dimen name="rapido_texto">15sp</dimen>
+    <dimen name="footer_texto">17sp</dimen>
+
+    <dimen name="card_max_ancho">560dp</dimen>
+    <dimen name="card_padding">32dp</dimen>
+    <dimen name="titulo_login">34sp</dimen>
+    <dimen name="subtitulo_login">17sp</dimen>
+    <dimen name="campo_texto">17sp</dimen>
+    <dimen name="boton_alto">58dp</dimen>
+    <dimen name="boton_texto">18sp</dimen>
+    <dimen name="texto_auxiliar">16sp</dimen>
+</resources>

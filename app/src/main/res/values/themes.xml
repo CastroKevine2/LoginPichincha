@@ -1,0 +1,43 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Tema base de la aplicación -->
+    <style name="Base.Theme.LoginPichincha" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/pichincha_amarillo</item>
+        <item name="colorOnPrimary">@color/pichincha_azul</item>
+        <item name="colorSecondary">@color/pichincha_azul_claro</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowBackground">@color/white</item>
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+
+    <style name="Theme.LoginPichincha" parent="Base.Theme.LoginPichincha" />
+
+    <!-- Estilo del botón principal amarillo -->
+    <style name="Widget.LoginPichincha.Button.Primary" parent="Widget.Material3.Button">
+        <item name="android:layout_height">@dimen/boton_alto</item>
+        <item name="android:textSize">@dimen/boton_texto</item>
+        <item name="android:textColor">@color/texto_sobre_amarillo</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.02</item>
+        <item name="backgroundTint">@color/pichincha_amarillo</item>
+        <item name="cornerRadius">12dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <!-- Estilo de las tarjetas de métodos de acceso -->
+    <style name="Widget.LoginPichincha.Card.Metodo" parent="Widget.Material3.CardView.Outlined">
+        <item name="cardBackgroundColor">@color/white</item>
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeColor">@color/borde_tarjeta</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="rippleColor">@color/pichincha_amarillo</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+</resources>

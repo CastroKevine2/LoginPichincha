@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Informe · LoginPichincha</title>
+<style>
+  :root {
+    --amarillo: #FFD100;
+    --azul: #0B2A5B;
+    --azul-medio: #1B3F73;
+    --azul-claro: #1B75BB;
+    --texto: #12233F;
+    --secundario: #5C6B80;
+    --borde: #E2E7ED;
+    --fondo-suave: #F5F7FA;
+    --amarillo-suave: #FFF9DB;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--texto);
+    font-size: 10.2pt;
+    line-height: 1.5;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  @page { size: A4; margin: 17mm 15mm 18mm; }
+
+  /* ---------- Portada ---------- */
+  .cover {
+    height: 252mm;
+    background: var(--azul);
+    color: #fff;
+    border-radius: 4mm;
+    padding: 18mm 16mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: "";
+    position: absolute;
+    top: -30mm; right: -30mm;
+    width: 95mm; height: 95mm;
+    border-radius: 50%;
+    background: rgba(255, 209, 0, 0.16);
+  }
+  .cover::after {
+    content: "";
+    position: absolute;
+    bottom: 42mm; left: -18mm;
+    width: 55mm; height: 55mm;
+    border-radius: 50%;
+    background: rgba(27, 117, 187, 0.28);
+  }
+  .cover > * { position: relative; z-index: 1; }
+  .eyebrow {
+    display: inline-block;
+    background: var(--amarillo);
+    color: var(--azul);
+    font-weight: 700;
+    font-size: 8.5pt;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 2.4mm 4mm;
+    border-radius: 2mm;
+    margin-bottom: 8mm;
+  }
+  .cover h1 {
+    font-size: 34pt;
+    line-height: 1.05;
+    margin: 0 0 4mm;
+    letter-spacing: -0.02em;
+    max-width: 112mm;
+  }
+  .cover .lead {
+    font-size: 13.5pt;
+    line-height: 1.35;
+    color: #DCE6F5;
+    margin: 0;
+    max-width: 94mm;
+  }
+  .cover .chips { margin-top: 8mm; max-width: 96mm; }
+  .chip {
+    display: inline-block;
+    border: 0.35mm solid rgba(255,255,255,0.4);
+    border-radius: 10mm;
+    padding: 1.6mm 3.6mm;
+    font-size: 8.6pt;
+    margin: 0 1.6mm 1.6mm 0;
+    color: #fff;
+  }
+  .cover .rule {
+    width: 26mm; height: 1.6mm;
+    background: var(--amarillo);
+    border-radius: 1mm;
+    margin: 0 0 6mm;
+  }
+  .cover .meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 8mm;
+    border-top: 0.3mm solid rgba(255,255,255,0.25);
+    padding-top: 5mm;
+    font-size: 9pt;
+    color: #C9D6EA;
+  }
+  .cover .meta strong { display: block; color: #fff; font-size: 10pt; margin-bottom: 1mm; }
+  .cover .meta a { color: var(--amarillo); text-decoration: none; }
+  .cover .footnote { font-size: 8.2pt; color: #AFC0DA; margin-top: 6mm; }
+  .cover .cover-art {
+    position: absolute;
+    right: 8mm;
+    top: 52mm;
+    width: 52mm;
+    z-index: 0;
+    transform: rotate(4deg);
+  }
+  .cover .phone {
+    background: #fff;
+    border: 2.2mm solid #fff;
+    border-radius: 8mm;
+    overflow: hidden;
+    box-shadow: 0 5mm 12mm rgba(0, 0, 0, 0.38);
+  }
+  .cover .phone img { width: 100%; display: block; }
+  .cover .art-caption {
+    text-align: center;
+    font-size: 7.6pt;
+    color: #AFC0DA;
+    margin-top: 2.5mm;
+    letter-spacing: 0.04em;
+  }
+
+  /* ---------- Contenido ---------- */
+  .page-section { page-break-before: auto; }
+  h2 {
+    font-size: 17pt;
+    color: var(--azul);
+    margin: 9mm 0 3mm;
+    padding-bottom: 2mm;
+    border-bottom: 0.6mm solid var(--amarillo);
+    page-break-after: avoid;
+  }
+  h2 .num {
+    display: inline-block;
+    background: var(--azul);
+    color: #fff;
+    font-size: 10pt;
+    width: 8mm; height: 8mm;
+    line-height: 8mm;
+    text-align: center;
+    border-radius: 2mm;
+    margin-right: 2.5mm;
+    vertical-align: 1mm;
+  }
+  h3 { font-size: 12pt; color: var(--azul-medio); margin: 5mm 0 2mm; page-break-after: avoid; }
+  p { margin: 0 0 2.6mm; text-align: justify; }
+  ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+  li { margin-bottom: 1.2mm; }
+  a { color: var(--azul-claro); }
+  .lead { font-size: 11pt; color: var(--secundario); }
+
+  .callout {
+    background: var(--amarillo-suave);
+    border-left: 1.4mm solid var(--amarillo);
+    border-radius: 2mm;
+    padding: 3.5mm 4.5mm;
+    margin: 4mm 0;
+    font-size: 9.6pt;
+  }
+  .callout strong { color: var(--azul); }
+  .info {
+    background: var(--fondo-suave);
+    border: 0.3mm solid var(--borde);
+    border-radius: 2mm;
+    padding: 3.5mm 4.5mm;
+    margin: 4mm 0;
+    font-size: 9.6pt;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3.5mm; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 3mm 0 5mm;
+    font-size: 9.2pt;
+    page-break-inside: avoid;
+  }
+  th {
+    background: var(--azul);
+    color: #fff;
+    text-align: left;
+    padding: 2.4mm 3mm;
+    font-weight: 600;
+  }
+  td { padding: 2.2mm 3mm; border-bottom: 0.25mm solid var(--borde); vertical-align: top; }
+  tr:nth-child(even) td { background: #FAFBFC; }
+
+  /* ---------- Figuras ---------- */
+  .shots {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5mm;
+    margin: 4mm 0 2mm;
+  }
+  .shots.three { grid-template-columns: 1fr 1fr 1fr; }
+  figure { margin: 0; page-break-inside: avoid; }
+  figure img {
+    width: 100%;
+    display: block;
+    border: 0.3mm solid var(--borde);
+    border-radius: 2mm;
+    background: #fff;
+  }
+  figcaption {
+    font-size: 8.4pt;
+    color: var(--secundario);
+    text-align: center;
+    margin-top: 1.8mm;
+    line-height: 1.35;
+  }
+  .fig-label { color: var(--azul); font-weight: 700; }
+
+  /* ---------- Código ---------- */
+  .code-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    background: #EEF2F7;
+    border: 0.3mm solid var(--borde);
+    border-bottom: none;
+    border-radius: 2mm 2mm 0 0;
+    padding: 2.4mm 3.5mm;
+    font-size: 8.8pt;
+    margin-top: 4mm;
+  }
+  .code-head .file { font-weight: 700; color: var(--azul); font-family: Consolas, monospace; }
+  .code-head .meta { color: var(--secundario); }
+  pre {
+    margin: 0 0 4mm;
+    background: #F7F9FC;
+    border: 0.3mm solid var(--borde);
+    border-radius: 0 0 2mm 2mm;
+    padding: 3mm 3.5mm;
+    font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+    font-size: 7.3pt;
+    line-height: 1.34;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: #1F2D3D;
+  }
+  pre .ln { color: #A0AEC0; user-select: none; }
+
+  .toc { margin: 4mm 0 0; }
+  .toc ol { padding-left: 7mm; }
+  .toc li { margin-bottom: 1.6mm; font-size: 10.2pt; }
+  .toc .dots { color: var(--borde); }
+
+  .signature {
+    margin-top: 14mm;
+    border-top: 0.3mm solid var(--borde);
+    padding-top: 4mm;
+    font-size: 9pt;
+    color: var(--secundario);
+  }
+  .avoid-break { page-break-inside: avoid; }
+  .page-break { page-break-before: always; }
+  .small { font-size: 8.8pt; color: var(--secundario); }
+</style>
+</head>
+<body>
+
+<!-- ==================== PORTADA ==================== -->
+<section class="cover">
+  <div>
+    <span class="eyebrow">Proyecto académico · Diseño de interfaces</span>
+    <div class="rule"></div>
+    <h1>LoginPichincha</h1>
+    <p class="lead">Diseño responsivo de la pantalla de acceso de Banco Pichincha con ConstraintLayout, layouts XML y componentes Material 3.</p>
+    <div class="chips">
+      <span class="chip">Android nativo</span>
+      <span class="chip">Java 11</span>
+      <span class="chip">XML + ConstraintLayout</span>
+      <span class="chip">Material 3</span>
+      <span class="chip">API 26+</span>
+    </div>
+  </div>
+  <div class="cover-art" aria-hidden="true">
+    <div class="phone"><img src="capturas/main_medium.png" alt=""></div>
+    <div class="art-caption">Pantalla principal · 411 × 914 dp</div>
+  </div>
+  <div>
+    <div class="meta">
+      <div><strong>Autor</strong>Kevin Castro<br>@CastroKevine2</div>
+      <div><strong>Repositorio</strong><a href="https://github.com/CastroKevine2/LoginPichincha">github.com/CastroKevine2/LoginPichincha</a></div>
+      <div><strong>Fecha</strong>Noviembre de 2026</div>
+    </div>
+    <p class="footnote">Documento con fines exclusivamente académicos. No existe afiliación con Banco Pichincha ni se realiza autenticación real.</p>
+  </div>
+</section>
+
+<!-- ==================== ÍNDICE ==================== -->
+<section>
+  <h2>Contenido</h2>
+  <div class="toc">
+    <ol>
+      <li>Objetivo del proyecto</li>
+      <li>Aplicación seleccionada</li>
+      <li>Análisis de la pantalla original</li>
+      <li>Arquitectura y estructura del proyecto</li>
+      <li>Componentes implementados</li>
+      <li>Diseño responsivo y técnicas de ConstraintLayout</li>
+      <li>Evidencias: capturas en tres configuraciones</li>
+      <li>Código fuente completo de los layouts</li>
+      <li>Pruebas realizadas</li>
+      <li>Conclusiones</li>
+      <li>Enlaces, créditos y aviso académico</li>
+    </ol>
+  </div>
+
+  <div class="callout">
+    <strong>Entregable.</strong> El proyecto completo, el APK de depuración, las capturas y este informe están publicados en
+    <a href="https://github.com/CastroKevine2/LoginPichincha">https://github.com/CastroKevine2/LoginPichincha</a>.
+  </div>
+
+  <h3>Resumen</h3>
+  <p>Se desarrolló una aplicación Android en Java que reproduce la pantalla de acceso de Banco Pichincha. La interfaz se organiza con <strong>ConstraintLayout</strong> y se adapta a teléfonos pequeños (360 dp), teléfonos medios (411 dp) y tablets (800 dp) mediante cadenas, pesos, anchos máximos, barreras, un <em>ScrollView</em> y recursos alternativos en <code>values-sw600dp</code>. El formulario de inicio de sesión incluye validación local y navegación entre pantallas, sin conectarse a servidores reales.</p>
+</section>
+
+<!-- ==================== 1. OBJETIVO ==================== -->
+<section class="page-break">
+  <h2><span class="num">1</span>Objetivo del proyecto</h2>
+  <p>El objetivo es demostrar, mediante un caso realista, el uso correcto de <strong>ConstraintLayout</strong> para construir una pantalla móvil responsiva, accesible y visualmente fiel a una aplicación bancaria ampliamente conocida en Ecuador.</p>
+  <p>Los objetivos específicos son:</p>
+  <ul>
+    <li>Reproducir la jerarquía visual de la pantalla de acceso de Banco Pichincha: logotipo, métodos de acceso, accesos rápidos y avisos de seguridad.</li>
+    <li>Implementar dos pantallas funcionales con layouts XML: selección de método y formulario de usuario/contraseña.</li>
+    <li>Aplicar técnicas de responsividad que eviten recortes, solapamientos y deformaciones en distintos tamaños de pantalla.</li>
+    <li>Documentar el resultado con capturas en al menos dos configuraciones y con el código XML completo.</li>
+    <li>Publicar el proyecto en un repositorio público de GitHub con un README explicativo.</li>
+  </ul>
+
+  <div class="callout">
+    <strong>Alcance.</strong> El proyecto es una maqueta funcional con fines educativos. No implementa autenticación real, no consume API bancarias y no almacena credenciales.
+  </div>
+</section>
+
+<!-- ==================== 2. APLICACIÓN ==================== -->
+<section>
+  <h2><span class="num">2</span>Aplicación seleccionada</h2>
+  <p>Se eligió la <strong>aplicación móvil de Banco Pichincha</strong>, en su pantalla inicial de acceso. Es un caso adecuado porque combina varios patrones de diseño móvil: encabezado de marca, ilustración, tarjetas de acción, navegación por métodos alternativos y un formulario con campos de texto y validación.</p>
+
+  <h3>Elementos de la pantalla original</h3>
+  <table>
+    <thead><tr><th style="width:38%">Elemento</th><th>Función en la app original</th></tr></thead>
+    <tbody>
+      <tr><td>Logotipo y nombre</td><td>Identidad de marca y contexto de confianza.</td></tr>
+      <tr><td>Versión de la aplicación</td><td>Referencia de soporte y actualizaciones.</td></tr>
+      <tr><td>Ilustración principal</td><td>Refuerzo visual del uso móvil del banco.</td></tr>
+      <tr><td>Usuario y contraseña</td><td>Método principal de autenticación.</td></tr>
+      <tr><td>Huella / Face ID</td><td>Acceso biométrico rápido.</td></tr>
+      <tr><td>PIN de 6 dígitos</td><td>Alternativa de acceso simplificada.</td></tr>
+      <tr><td>Ubícanos, Clave digital, Llámanos</td><td>Accesos rápidos a servicios de apoyo.</td></tr>
+      <tr><td>Aviso de seguridad</td><td>Prevención de phishing y buenas prácticas.</td></tr>
+      <tr><td>«¿Ingresar con otro usuario?»</td><td>Cambio de sesión o de perfil.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Adaptación académica</h3>
+  <p>La pantalla se reconstruyó desde cero con recursos propios. El logotipo es un vector que representa una «P» blanca sobre fondo amarillo; la ilustración se basa en un recurso abierto de unDraw recoloreado a la paleta del banco. Los textos se mantienen en español y las acciones conservan la intención original.</p>
+  <p>El acceso con usuario y contraseña abre una segunda pantalla con el formulario. Los demás métodos y accesos muestran un mensaje emergente que aclara que se trata de una función demostrativa.</p>
+</section>
+
+<!-- ==================== 3. ANÁLISIS ==================== -->
+<section>
+  <h2><span class="num">3</span>Análisis de la pantalla original</h2>
+  <p>La pantalla original se organiza en cuatro bloques verticales:</p>
+  <ol>
+    <li><strong>Encabezado de marca:</strong> logotipo, nombre del banco y versión, alineados horizontalmente.</li>
+    <li><strong>Bloque de bienvenida:</strong> ilustración y mensaje de seguridad.</li>
+    <li><strong>Métodos de acceso:</strong> tres tarjetas de igual importancia visual, seguidas por tres accesos rápidos.</li>
+    <li><strong>Información y pie:</strong> tarjeta de seguridad, enlace para cambiar de usuario y nota legal.</li>
+  </ol>
+  <p>El reto de diseño es que los tres métodos deben conservar el mismo ancho y altura, incluso cuando el texto ocupa dos líneas. Además, los accesos rápidos deben quedar siempre debajo de la tarjeta más alta, sin superponerse. En pantallas pequeñas, el contenido total supera la altura disponible, por lo que se requiere desplazamiento vertical.</p>
+
+  <h3>Decisiones de diseño</h3>
+  <table>
+    <thead><tr><th style="width:34%">Necesidad</th><th>Solución aplicada</th></tr></thead>
+    <tbody>
+      <tr><td>Tarjetas de igual tamaño</td><td>Cadena horizontal con pesos <code>1:1:1</code> y altura mínima común.</td></tr>
+      <tr><td>Evitar solapamientos</td><td><code>Barrier</code> inferior sobre las tres tarjetas y sobre los tres accesos.</td></tr>
+      <tr><td>Contenido en pantallas pequeñas</td><td><code>ScrollView</code> con <code>fillViewport</code>.</td></tr>
+      <tr><td>Buen aspecto en tablet</td><td>Ancho máximo de ilustración, tarjetas y formulario; márgenes ampliados.</td></tr>
+      <tr><td>Área segura del sistema</td><td>Insets edge-to-edge y refuerzos blancos en las barras.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ==================== 4. ARQUITECTURA ==================== -->
+<section>
+  <h2><span class="num">4</span>Arquitectura y estructura del proyecto</h2>
+  <p>El proyecto es una aplicación Android nativa con una sola actividad de entrada y una segunda actividad para el formulario. No se usan fragmentos ni bibliotecas de navegación, ya que el alcance es una práctica de layout.</p>
+
+  <div class="info">
+<pre style="background:none;border:none;padding:0;margin:0;font-size:8.4pt;">LoginPichincha/
+├── app/src/main/
+│   ├── java/com/example/loginpichincha/
+│   │   ├── MainActivity.java
+│   │   └── LoginActivity.java
+│   ├── res/
+│   │   ├── layout/activity_main.xml
+│   │   ├── layout/activity_login.xml
+│   │   ├── values/{colors,strings,dimens,themes}.xml
+│   │   ├── values-sw600dp/dimens.xml
+│   │   ├── drawable/            (iconos vectoriales y logotipo)
+│   │   └── drawable-nodpi/      (ilustración)
+│   └── AndroidManifest.xml
+├── docs/
+│   ├── capturas/                (8 capturas)
+│   └── informe.pdf
+├── build.gradle.kts
+└── README.md</pre>
+  </div>
+
+  <h3>Configuración técnica</h3>
+  <table>
+    <tbody>
+      <tr><td style="width:34%"><strong>Lenguaje</strong></td><td>Java 11</td></tr>
+      <tr><td><strong>Paquete</strong></td><td><code>com.example.loginpichincha</code></td></tr>
+      <tr><td><strong>SDK mínimo / objetivo</strong></td><td>26 / 37</td></tr>
+      <tr><td><strong>Android Gradle Plugin</strong></td><td>9.5.1</td></tr>
+      <tr><td><strong>Gradle</strong></td><td>9.6.0 (wrapper)</td></tr>
+      <tr><td><strong>ConstraintLayout</strong></td><td>2.1.4</td></tr>
+      <tr><td><strong>Material Components</strong></td><td>1.10.0</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Navegación</h3>
+  <p><code>MainActivity</code> es la actividad de lanzamiento. Al pulsar la tarjeta «Usuario y contraseña» se abre <code>LoginActivity</code> mediante un <code>Intent</code> explícito. La actividad del formulario no está exportada y se cierra con el botón de retroceso. Las acciones restantes muestran un <code>Toast</code> demostrativo.</p>
+</section>
+
+<!-- ==================== 5. COMPONENTES ==================== -->
+<section>
+  <h2><span class="num">5</span>Componentes implementados</h2>
+
+  <h3>5.1 Pantalla principal</h3>
+  <ul>
+    <li><strong>Encabezado:</strong> <code>ImageView</code> del logotipo y <code>TextView</code> «BANCO PICHINCHA» en una cadena horizontal empaquetada; debajo, la versión.</li>
+    <li><strong>Ilustración:</strong> <code>ImageView</code> con relación de aspecto 4:3, ancho máximo de 380 dp (560 dp en tablet) y escala <code>fitCenter</code>.</li>
+    <li><strong>Aviso de seguridad:</strong> texto centrado de hasta dos líneas.</li>
+    <li><strong>Tres métodos de acceso:</strong> <code>MaterialCardView</code> con estilo outlined, icono vectorial y etiqueta de dos líneas. La tarjeta de usuario abre el formulario.</li>
+    <li><strong>Tres accesos rápidos:</strong> contenedores clicables con icono y texto, distribuidos con pesos.</li>
+    <li><strong>Tarjeta de seguridad:</strong> fondo amarillo suave, borde, candado y texto informativo.</li>
+    <li><strong>Pie:</strong> enlace «¿Ingresar con otro usuario?» y nota legal.</li>
+  </ul>
+
+  <h3>5.2 Formulario de inicio de sesión</h3>
+  <ul>
+    <li><strong>Barra superior:</strong> botón de retroceso de 48 dp con área táctil accesible.</li>
+    <li><strong>Encabezado:</strong> logotipo, nombre del banco, título «Iniciar sesión» y subtítulo.</li>
+    <li><strong>Tarjeta del formulario:</strong> ancho máximo de 460 dp (560 dp en tablet), esquinas de 20 dp y elevación de 2 dp.</li>
+    <li><strong>Campos:</strong> dos <code>TextInputLayout</code> outlined con iconos de usuario y candado; el campo de contraseña incluye el botón para mostrar u ocultar.</li>
+    <li><strong>Opciones:</strong> casilla «Recordar mi usuario» y enlace «¿Olvidaste tu contraseña?».</li>
+    <li><strong>Botón principal:</strong> amarillo, texto azul, altura de 52 dp y esquinas de 12 dp.</li>
+    <li><strong>Confianza y registro:</strong> aviso de conexión segura, enlace de registro y nota académica.</li>
+  </ul>
+
+  <h3>5.3 Comportamiento</h3>
+  <p>La validación es local: si el usuario o la contraseña están vacíos, se muestra el error correspondiente en el <code>TextInputLayout</code> y se solicita el foco. Si ambos campos tienen contenido, se oculta el teclado y se muestra el mensaje «Ingreso simulado correctamente». No se envía información a ningún servidor.</p>
+</section>
+
+<!-- ==================== 6. RESPONSIVO ==================== -->
+<section>
+  <h2><span class="num">6</span>Diseño responsivo y técnicas de ConstraintLayout</h2>
+  <p>La responsividad se resolvió con recursos de layout y de configuración, sin duplicar pantallas. Las técnicas principales son:</p>
+
+  <table>
+    <thead><tr><th style="width:31%">Técnica</th><th style="width:31%">Aplicación</th><th>Efecto</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Cadenas horizontales</strong><br><code>chainStyle</code></td><td>Encabezado, tarjetas y accesos rápidos</td><td>Distribuye los elementos de forma uniforme y estable.</td></tr>
+      <tr><td><strong>Pesos</strong><br><code>constraintHorizontal_weight</code></td><td>Tarjetas <code>1:1:1</code> y accesos <code>1:1:1</code></td><td>Reparte el ancho disponible de forma proporcional.</td></tr>
+      <tr><td><strong>Ancho máximo</strong><br><code>constraintWidth_max</code></td><td>Ilustración, tarjetas y formulario</td><td>Evita que el contenido se estire en tablets.</td></tr>
+      <tr><td><strong>Barreras</strong><br><code>Barrier</code></td><td>Bajo tarjetas y bajo accesos</td><td>Ancla el siguiente bloque a la tarjeta más alta.</td></tr>
+      <tr><td><strong>ScrollView</strong><br><code>fillViewport</code></td><td>Ambas pantallas</td><td>Permite acceder a todo el contenido en pantallas pequeñas.</td></tr>
+      <tr><td><strong>Recursos <code>sw600dp</code></strong></td><td>Márgenes, tipografías e iconos</td><td>Ajusta la escala visual para tablets.</td></tr>
+      <tr><td><strong>Insets del sistema</strong></td><td>Barras de estado, navegación y teclado</td><td>Mantiene el contenido dentro de áreas seguras.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>6.1 Cadenas y pesos</h3>
+  <p>Las tres tarjetas usan <code>layout_width="0dp"</code> con peso 1 y una cadena <code>spread_inside</code>. Los márgenes de 5 dp entre tarjetas se suman al espacio disponible, de modo que las tres conservan el mismo ancho. El mismo patrón se repite en los accesos rápidos.</p>
+
+  <h3>6.2 Barreras</h3>
+  <p>Un <code>Barrier</code> con dirección <code>bottom</code> referenciando las tres tarjetas garantiza que los accesos rápidos se coloquen debajo del borde inferior más bajo. Si una etiqueta crece por el tamaño de fuente o por el idioma, la barrera se desplaza automáticamente y evita el solapamiento.</p>
+
+  <h3>6.3 Anchos máximos</h3>
+  <p>La ilustración y las tarjetas usan <code>layout_constraintWidth_max</code>. En una tablet de 800 dp, el contenido no ocupa todo el ancho: se mantiene centrado y legible, con márgenes de 48 dp definidos en <code>values-sw600dp/dimens.xml</code>.</p>
+
+  <h3>6.4 Scroll y área segura</h3>
+  <p>El <code>ScrollView</code> ocupa toda la pantalla y su hijo <code>ConstraintLayout</code> mide <code>wrap_content</code>. El padding superior e inferior se incrementa en tiempo de ejecución con los insets del sistema. En el formulario también se considera el inset del teclado (<code>Type.ime()</code>) para que los campos no queden ocultos. Los refuerzos blancos (<code>scrimSuperior</code> y <code>scrimInferior</code>) cubren las barras transparentes del tema edge-to-edge.</p>
+
+  <div class="callout">
+    <strong>Resultado.</strong> Un mismo layout funciona en 360 dp, 411 dp y 800 dp de ancho. En el teléfono pequeño el contenido se desplaza; en la tablet se amplía con límites de ancho y márgenes mayores.
+  </div>
+</section>
+
+<!-- ==================== 7. CAPTURAS ==================== -->
+<section class="page-break">
+  <h2><span class="num">7</span>Evidencias: capturas en tres configuraciones</h2>
+  <p>Las capturas se obtuvieron en un emulador Android con Android 17 (API 37), modificando resolución y densidad con <code>adb shell wm size</code> y <code>adb shell wm density</code>. Se reinició la actividad entre configuraciones para evitar estados residuales.</p>
+
+  <h3>7.1 Teléfono medio · 1080 × 2400 px · 420 dpi (≈ 411 × 914 dp)</h3>
+  <div class="shots">
+    <figure>
+      <img src="capturas/main_medium.png" alt="Pantalla principal en teléfono medio">
+      <figcaption><span class="fig-label">Figura 1.</span> Pantalla principal. Todo el contenido cabe sin desplazamiento.</figcaption>
+    </figure>
+    <figure>
+      <img src="capturas/login_medium.png" alt="Formulario en teléfono medio">
+      <figcaption><span class="fig-label">Figura 2.</span> Formulario de inicio de sesión con la tarjeta centrada.</figcaption>
+    </figure>
+  </div>
+
+  <h3>7.2 Teléfono pequeño · 1080 × 1920 px · 480 dpi (≈ 360 × 640 dp)</h3>
+  <div class="shots">
+    <figure>
+      <img src="capturas/main_small.png" alt="Pantalla principal en teléfono pequeño">
+      <figcaption><span class="fig-label">Figura 3.</span> Vista inicial: el contenido continúa hacia abajo.</figcaption>
+    </figure>
+    <figure>
+      <img src="capturas/login_small.png" alt="Formulario en teléfono pequeño">
+      <figcaption><span class="fig-label">Figura 4.</span> Formulario en pantalla pequeña.</figcaption>
+    </figure>
+    <figure>
+      <img src="capturas/main_small_scroll.png" alt="Pantalla principal desplazada">
+      <figcaption><span class="fig-label">Figura 5.</span> Tras desplazar: tarjetas, accesos, aviso y pie visibles.</figcaption>
+    </figure>
+    <figure>
+      <img src="capturas/login_small_scroll.png" alt="Formulario desplazado">
+      <figcaption><span class="fig-label">Figura 6.</span> Formulario desplazado: botón, conexión segura y registro.</figcaption>
+    </figure>
+  </div>
+
+  <h3>7.3 Tablet · 1200 × 1920 px · 240 dpi (≈ 800 × 1280 dp)</h3>
+  <div class="shots">
+    <figure>
+      <img src="capturas/main_tablet.png" alt="Pantalla principal en tablet">
+      <figcaption><span class="fig-label">Figura 7.</span> Márgenes ampliados y ancho máximo respetado.</figcaption>
+    </figure>
+    <figure>
+      <img src="capturas/login_tablet.png" alt="Formulario en tablet">
+      <figcaption><span class="fig-label">Figura 8.</span> Formulario centrado con ancho máximo de 560 dp.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ==================== 8. CÓDIGO ==================== -->
+<section class="page-break">
+  <h2><span class="num">8</span>Código fuente completo de los layouts</h2>
+  <p>A continuación se incluye el contenido íntegro de los dos layouts principales, tal como se encuentran en <code>app/src/main/res/layout/</code>. Los comentarios explican las decisiones de responsividad.</p>
+
+  <div class="code-head">
+    <span class="file">res/layout/activity_main.xml</span>
+    <span class="meta">519 líneas · ConstraintLayout + ScrollView</span>
+  </div>
+  <pre>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;!--
+    Pantalla principal de acceso.
+    Dise&#241;o responsivo con ConstraintLayout:
+      - Cadenas horizontales para el logotipo, las tarjetas y los accesos r&#225;pidos.
+      - Anchos 0dp + pesos para repartir el espacio disponible.
+      - Ancho m&#225;ximo (layout_constraintWidth_max) para que el contenido no se estire
+        en tablets.
+      - Barrier para que los bloques inferiores siempre queden debajo de la tarjeta
+        m&#225;s alta, sin superposiciones.
+      - ScrollView para pantallas peque&#241;as o con fuente ampliada.
+--&gt;
+&lt;FrameLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+    xmlns:app=&quot;http://schemas.android.com/apk/res-auto&quot;
+    xmlns:tools=&quot;http://schemas.android.com/tools&quot;
+    android:layout_width=&quot;match_parent&quot;
+    android:layout_height=&quot;match_parent&quot;
+    android:background=&quot;@color/white&quot;&gt;
+
+    &lt;ScrollView
+        android:id=&quot;@+id/scrollPrincipal&quot;
+        android:layout_width=&quot;match_parent&quot;
+        android:layout_height=&quot;match_parent&quot;
+        android:background=&quot;@color/white&quot;
+        android:clipToPadding=&quot;true&quot;
+        android:fillViewport=&quot;true&quot;
+        android:overScrollMode=&quot;never&quot;
+        tools:context=&quot;.MainActivity&quot;&gt;
+
+    &lt;androidx.constraintlayout.widget.ConstraintLayout
+        android:id=&quot;@+id/contenidoPrincipal&quot;
+        android:layout_width=&quot;match_parent&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:paddingStart=&quot;@dimen/margen_horizontal&quot;
+        android:paddingTop=&quot;@dimen/margen_superior&quot;
+        android:paddingEnd=&quot;@dimen/margen_horizontal&quot;
+        android:paddingBottom=&quot;@dimen/margen_inferior&quot;&gt;
+
+        &lt;!-- ==================== ENCABEZADO ==================== --&gt;
+
+        &lt;ImageView
+            android:id=&quot;@+id/ivLogo&quot;
+            android:layout_width=&quot;@dimen/logo_tamano&quot;
+            android:layout_height=&quot;@dimen/logo_tamano&quot;
+            android:contentDescription=&quot;@string/desc_logo&quot;
+            android:src=&quot;@drawable/ic_logo_pichincha&quot;
+            app:layout_constraintEnd_toStartOf=&quot;@id/tvBanco&quot;
+            app:layout_constraintHorizontal_chainStyle=&quot;packed&quot;
+            app:layout_constraintStart_toStartOf=&quot;parent&quot;
+            app:layout_constraintTop_toTopOf=&quot;parent&quot; /&gt;
+
+        &lt;TextView
+            android:id=&quot;@+id/tvBanco&quot;
+            android:layout_width=&quot;wrap_content&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            android:layout_marginStart=&quot;10dp&quot;
+            android:fontFamily=&quot;sans-serif-black&quot;
+            android:gravity=&quot;center_vertical&quot;
+            android:letterSpacing=&quot;0.02&quot;
+            android:maxLines=&quot;1&quot;
+            android:text=&quot;@string/logo_banco&quot;
+            android:textColor=&quot;@color/pichincha_azul&quot;
+            android:textSize=&quot;@dimen/logo_texto&quot;
+            app:layout_constraintBottom_toBottomOf=&quot;@id/ivLogo&quot;
+            app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+            app:layout_constraintStart_toEndOf=&quot;@id/ivLogo&quot;
+            app:layout_constraintTop_toTopOf=&quot;@id/ivLogo&quot; /&gt;
+
+        &lt;TextView
+            android:id=&quot;@+id/tvVersion&quot;
+            android:layout_width=&quot;0dp&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            android:layout_marginTop=&quot;6dp&quot;
+            android:gravity=&quot;center&quot;
+            android:text=&quot;@string/version_app&quot;
+            android:textColor=&quot;@color/texto_secundario&quot;
+            android:textSize=&quot;@dimen/version_texto&quot;
+            app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+            app:layout_constraintStart_toStartOf=&quot;parent&quot;
+            app:layout_constraintTop_toBottomOf=&quot;@id/ivLogo&quot; /&gt;
+
+        &lt;!-- ==================== ILUSTRACI&#211;N ==================== --&gt;
+
+        &lt;ImageView
+            android:id=&quot;@+id/ivIlustracion&quot;
+            android:layout_width=&quot;0dp&quot;
+            android:layout_height=&quot;0dp&quot;
+            android:layout_marginTop=&quot;8dp&quot;
+            android:contentDescription=&quot;@string/desc_ilustracion&quot;
+            android:scaleType=&quot;fitCenter&quot;
+            android:src=&quot;@drawable/ilustracion_login&quot;
+            app:layout_constraintDimensionRatio=&quot;4:3&quot;
+            app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+            app:layout_constraintStart_toStartOf=&quot;parent&quot;
+            app:layout_constraintTop_toBottomOf=&quot;@id/tvVersion&quot;
+            app:layout_constraintWidth_max=&quot;@dimen/hero_max_ancho&quot; /&gt;
+
+        &lt;TextView
+            android:id=&quot;@+id/tvSeguridad&quot;
+            android:layout_width=&quot;0dp&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            android:layout_marginTop=&quot;2dp&quot;
+            android:gravity=&quot;center&quot;
+            android:lineSpacingExtra=&quot;2dp&quot;
+            android:maxLines=&quot;2&quot;
+            android:text=&quot;@string/aviso_seguridad&quot;
+            android:textColor=&quot;@color/texto_secundario&quot;
+            android:textSize=&quot;@dimen/seguridad_texto&quot;
+            app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+            app:layout_constraintStart_toStartOf=&quot;parent&quot;
+            app:layout_constraintTop_toBottomOf=&quot;@id/ivIlustracion&quot; /&gt;
+
+        &lt;!-- ==================== M&#201;TODOS DE ACCESO ==================== --&gt;
+
+        &lt;com.google.android.material.card.MaterialCardView
+            android:id=&quot;@+id/cardUsuario&quot;
+            style=&quot;@style/Widget.LoginPichincha.Card.Metodo&quot;
+            android:layout_width=&quot;0dp&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            android:layout_marginTop=&quot;@dimen/espacio_entre_bloques&quot;
+            android:layout_marginEnd=&quot;5dp&quot;
+            android:minHeight=&quot;@dimen/tarjeta_metodo_min_alto&quot;
+            app:layout_constraintEnd_toStartOf=&quot;@id/cardHuella&quot;
+            app:layout_constraintHorizontal_chainStyle=&quot;spread_inside&quot;
+            app:layout_constraintHorizontal_weight=&quot;1&quot;
+            app:layout_constraintStart_toStartOf=&quot;parent&quot;
+            app:layout_constraintTop_toBottomOf=&quot;@id/tvSeguridad&quot;&gt;
+
+            &lt;androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width=&quot;match_parent&quot;
+                android:layout_height=&quot;wrap_content&quot;
+                android:layout_gravity=&quot;center&quot;
+                android:paddingStart=&quot;6dp&quot;
+                android:paddingTop=&quot;18dp&quot;
+                android:paddingEnd=&quot;6dp&quot;
+                android:paddingBottom=&quot;18dp&quot;&gt;
+
+                &lt;ImageView
+                    android:id=&quot;@+id/ivIconoUsuario&quot;
+                    android:layout_width=&quot;@dimen/icono_metodo&quot;
+                    android:layout_height=&quot;@dimen/icono_metodo&quot;
+                    android:contentDescription=&quot;@string/desc_usuario&quot;
+                    android:scaleType=&quot;fitCenter&quot;
+                    android:src=&quot;@drawable/ic_persona&quot;
+                    app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+                    app:layout_constraintStart_toStartOf=&quot;parent&quot;
+                    app:layout_constraintTop_toTopOf=&quot;parent&quot; /&gt;
+
+                &lt;TextView
+                    android:id=&quot;@+id/tvMetodoUsuario&quot;
+                    android:layout_width=&quot;0dp&quot;
+                    android:layout_height=&quot;wrap_content&quot;
+                    android:layout_marginTop=&quot;10dp&quot;
+                    android:gravity=&quot;center&quot;
+                    android:lineSpacingExtra=&quot;1dp&quot;
+                    android:text=&quot;@string/metodo_usuario&quot;
+                    android:textColor=&quot;@color/texto_principal&quot;
+                    android:textSize=&quot;@dimen/metodo_texto&quot;
+                    app:layout_constraintBottom_toBottomOf=&quot;parent&quot;
+                    app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+                    app:layout_constraintStart_toStartOf=&quot;parent&quot;
+                    app:layout_constraintTop_toBottomOf=&quot;@id/ivIconoUsuario&quot; /&gt;
+            &lt;/androidx.constraintlayout.widget.ConstraintLayout&gt;
+        &lt;/com.google.android.material.card.MaterialCardView&gt;
+
+        &lt;com.google.android.material.card.MaterialCardView
+            android:id=&quot;@+id/cardHuella&quot;
+            style=&quot;@style/Widget.LoginPichincha.Card.Metodo&quot;
+            android:layout_width=&quot;0dp&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            android:layout_marginStart=&quot;5dp&quot;
+            android:layout_marginTop=&quot;@dimen/espacio_entre_bloques&quot;
+            android:layout_marginEnd=&quot;5dp&quot;
+            android:minHeight=&quot;@dimen/tarjeta_metodo_min_alto&quot;
+            app:layout_constraintEnd_toStartOf=&quot;@id/cardPin&quot;
+            app:layout_constraintHorizontal_weight=&quot;1&quot;
+            app:layout_constraintStart_toEndOf=&quot;@id/cardUsuario&quot;
+            app:layout_constraintTop_toBottomOf=&quot;@id/tvSeguridad&quot;&gt;
+
+            &lt;androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width=&quot;match_parent&quot;
+                android:layout_height=&quot;wrap_content&quot;
+                android:layout_gravity=&quot;center&quot;
+                android:paddingStart=&quot;6dp&quot;
+                android:paddingTop=&quot;18dp&quot;
+                android:paddingEnd=&quot;6dp&quot;
+                android:paddingBottom=&quot;18dp&quot;&gt;
+
+                &lt;ImageView
+                    android:id=&quot;@+id/ivIconoHuella&quot;
+                    android:layout_width=&quot;@dimen/icono_metodo&quot;
+                    android:layout_height=&quot;@dimen/icono_metodo&quot;
+                    android:contentDescription=&quot;@string/desc_huella&quot;
+                    android:scaleType=&quot;fitCenter&quot;
+                    android:src=&quot;@drawable/ic_huella&quot;
+                    app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+                    app:layout_constraintStart_toStartOf=&quot;parent&quot;
+                    app:layout_constraintTop_toTopOf=&quot;parent&quot; /&gt;
+
+                &lt;TextView
+                    android:id=&quot;@+id/tvMetodoHuella&quot;
+                    android:layout_width=&quot;0dp&quot;
+                    android:layout_height=&quot;wrap_content&quot;
+                    android:layout_marginTop=&quot;10dp&quot;
+                    android:gravity=&quot;center&quot;
+                    android:lineSpacingExtra=&quot;1dp&quot;
+                    android:text=&quot;@string/metodo_huella&quot;
+                    android:textColor=&quot;@color/texto_principal&quot;
+                    android:textSize=&quot;@dimen/metodo_texto&quot;
+                    app:layout_constraintBottom_toBottomOf=&quot;parent&quot;
+                    app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+                    app:layout_constraintStart_toStartOf=&quot;parent&quot;
+                    app:layout_constraintTop_toBottomOf=&quot;@id/ivIconoHuella&quot; /&gt;
+            &lt;/androidx.constraintlayout.widget.ConstraintLayout&gt;
+        &lt;/com.google.android.material.card.MaterialCardView&gt;
+
+        &lt;com.google.android.material.card.MaterialCardView
+            android:id=&quot;@+id/cardPin&quot;
+            style=&quot;@style/Widget.LoginPichincha.Card.Metodo&quot;
+            android:layout_width=&quot;0dp&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            android:layout_marginStart=&quot;5dp&quot;
+            android:layout_marginTop=&quot;@dimen/espacio_entre_bloques&quot;
+            android:minHeight=&quot;@dimen/tarjeta_metodo_min_alto&quot;
+            app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+            app:layout_constraintHorizontal_weight=&quot;1&quot;
+            app:layout_constraintStart_toEndOf=&quot;@id/cardHuella&quot;
+            app:layout_constraintTop_toBottomOf=&quot;@id/tvSeguridad&quot;&gt;
+
+            &lt;androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width=&quot;match_parent&quot;
+                android:layout_height=&quot;wrap_content&quot;
+                android:layout_gravity=&quot;center&quot;
+                android:paddingStart=&quot;6dp&quot;
+                android:paddingTop=&quot;18dp&quot;
+                android:paddingEnd=&quot;6dp&quot;
+                android:paddingBottom=&quot;18dp&quot;&gt;
+
+                &lt;ImageView
+                    android:id=&quot;@+id/ivIconoPin&quot;
+                    android:layout_width=&quot;@dimen/icono_metodo&quot;
+                    android:layout_height=&quot;@dimen/icono_metodo&quot;
+                    android:contentDescription=&quot;@string/desc_pin&quot;
+                    android:scaleType=&quot;fitCenter&quot;
+                    android:src=&quot;@drawable/ic_pin&quot;
+                    app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+                    app:layout_constraintStart_toStartOf=&quot;parent&quot;
+                    app:layout_constraintTop_toTopOf=&quot;parent&quot; /&gt;
+
+                &lt;TextView
+                    android:id=&quot;@+id/tvMetodoPin&quot;
+                    android:layout_width=&quot;0dp&quot;
+                    android:layout_height=&quot;wrap_content&quot;
+                    android:layout_marginTop=&quot;10dp&quot;
+                    android:gravity=&quot;center&quot;
+                    android:lineSpacingExtra=&quot;1dp&quot;
+                    android:text=&quot;@string/metodo_pin&quot;
+                    android:textColor=&quot;@color/texto_principal&quot;
+                    android:textSize=&quot;@dimen/metodo_texto&quot;
+                    app:layout_constraintBottom_toBottomOf=&quot;parent&quot;
+                    app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+                    app:layout_constraintStart_toStartOf=&quot;parent&quot;
+                    app:layout_constraintTop_toBottomOf=&quot;@id/ivIconoPin&quot; /&gt;
+            &lt;/androidx.constraintlayout.widget.ConstraintLayout&gt;
+        &lt;/com.google.android.material.card.MaterialCardView&gt;
+
+        &lt;!-- La barrera garantiza que los accesos r&#225;pidos queden debajo de la tarjeta m&#225;s alta --&gt;
+        &lt;androidx.constraintlayout.widget.Barrier
+            android:id=&quot;@+id/barreraTarjetas&quot;
+            android:layout_width=&quot;wrap_content&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            app:barrierDirection=&quot;bottom&quot;
+            app:constraint_referenced_ids=&quot;cardUsuario,cardHuella,cardPin&quot; /&gt;
+
+        &lt;!-- ==================== ACCESOS R&#193;PIDOS ==================== --&gt;
+
+        &lt;androidx.constraintlayout.widget.ConstraintLayout
+            android:id=&quot;@+id/accionUbicacion&quot;
+            android:layout_width=&quot;0dp&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            android:layout_marginTop=&quot;12dp&quot;
+            android:background=&quot;?attr/selectableItemBackgroundBorderless&quot;
+            android:clickable=&quot;true&quot;
+            android:focusable=&quot;true&quot;
+            android:paddingTop=&quot;8dp&quot;
+            android:paddingBottom=&quot;8dp&quot;
+            app:layout_constraintEnd_toStartOf=&quot;@id/accionClave&quot;
+            app:layout_constraintHorizontal_weight=&quot;1&quot;
+            app:layout_constraintStart_toStartOf=&quot;parent&quot;
+            app:layout_constraintTop_toBottomOf=&quot;@id/barreraTarjetas&quot;&gt;
+
+            &lt;ImageView
+                android:id=&quot;@+id/ivUbicacion&quot;
+                android:layout_width=&quot;@dimen/icono_rapido&quot;
+                android:layout_height=&quot;@dimen/icono_rapido&quot;
+                android:contentDescription=&quot;@string/desc_ubicacion&quot;
+                android:src=&quot;@drawable/ic_ubicacion&quot;
+                app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+                app:layout_constraintStart_toStartOf=&quot;parent&quot;
+                app:layout_constraintTop_toTopOf=&quot;parent&quot; /&gt;
+
+            &lt;TextView
+                android:id=&quot;@+id/tvUbicacion&quot;
+                android:layout_width=&quot;0dp&quot;
+                android:layout_height=&quot;wrap_content&quot;
+                android:layout_marginTop=&quot;6dp&quot;
+                android:gravity=&quot;center&quot;
+                android:maxLines=&quot;2&quot;
+                android:text=&quot;@string/accion_ubicacion&quot;
+                android:textColor=&quot;@color/pichincha_azul_claro&quot;
+                android:textSize=&quot;@dimen/rapido_texto&quot;
+                app:layout_constraintBottom_toBottomOf=&quot;parent&quot;
+                app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+                app:layout_constraintStart_toStartOf=&quot;parent&quot;
+                app:layout_constraintTop_toBottomOf=&quot;@id/ivUbicacion&quot; /&gt;
+        &lt;/androidx.constraintlayout.widget.ConstraintLayout&gt;
+
+        &lt;androidx.constraintlayout.widget.ConstraintLayout
+            android:id=&quot;@+id/accionClave&quot;
+            android:layout_width=&quot;0dp&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            android:layout_marginTop=&quot;12dp&quot;
+            android:background=&quot;?attr/selectableItemBackgroundBorderless&quot;
+            android:clickable=&quot;true&quot;
+            android:focusable=&quot;true&quot;
+            android:paddingTop=&quot;8dp&quot;
+            android:paddingBottom=&quot;8dp&quot;
+            app:layout_constraintEnd_toStartOf=&quot;@id/accionLlamada&quot;
+            app:layout_constraintHorizontal_weight=&quot;1&quot;
+            app:layout_constraintStart_toEndOf=&quot;@id/accionUbicacion&quot;
+            app:layout_constraintTop_toBottomOf=&quot;@id/barreraTarjetas&quot;&gt;
+
+            &lt;ImageView
+                android:id=&quot;@+id/ivClave&quot;
+                android:layout_width=&quot;@dimen/icono_rapido&quot;
+                android:layout_height=&quot;@dimen/icono_rapido&quot;
+                android:contentDescription=&quot;@string/desc_clave&quot;
+                android:src=&quot;@drawable/ic_clave&quot;
+                app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+                app:layout_constraintStart_toStartOf=&quot;parent&quot;
+                app:layout_constraintTop_toTopOf=&quot;parent&quot; /&gt;
+
+            &lt;TextView
+                android:id=&quot;@+id/tvClave&quot;
+                android:layout_width=&quot;0dp&quot;
+                android:layout_height=&quot;wrap_content&quot;
+                android:layout_marginTop=&quot;6dp&quot;
+                android:gravity=&quot;center&quot;
+                android:maxLines=&quot;2&quot;
+                android:text=&quot;@string/accion_clave&quot;
+                android:textColor=&quot;@color/pichincha_azul_claro&quot;
+                android:textSize=&quot;@dimen/rapido_texto&quot;
+                app:layout_constraintBottom_toBottomOf=&quot;parent&quot;
+                app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+                app:layout_constraintStart_toStartOf=&quot;parent&quot;
+                app:layout_constraintTop_toBottomOf=&quot;@id/ivClave&quot; /&gt;
+        &lt;/androidx.constraintlayout.widget.ConstraintLayout&gt;
+
+        &lt;androidx.constraintlayout.widget.ConstraintLayout
+            android:id=&quot;@+id/accionLlamada&quot;
+            android:layout_width=&quot;0dp&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            android:layout_marginTop=&quot;12dp&quot;
+            android:background=&quot;?attr/selectableItemBackgroundBorderless&quot;
+            android:clickable=&quot;true&quot;
+            android:focusable=&quot;true&quot;
+            android:paddingTop=&quot;8dp&quot;
+            android:paddingBottom=&quot;8dp&quot;
+            app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+            app:layout_constraintHorizontal_weight=&quot;1&quot;
+            app:layout_constraintStart_toEndOf=&quot;@id/accionClave&quot;
+            app:layout_constraintTop_toBottomOf=&quot;@id/barreraTarjetas&quot;&gt;
+
+            &lt;ImageView
+                android:id=&quot;@+id/ivLlamada&quot;
+                android:layout_width=&quot;@dimen/icono_rapido&quot;
+                android:layout_height=&quot;@dimen/icono_rapido&quot;
+                android:contentDescription=&quot;@string/desc_llamada&quot;
+                android:src=&quot;@drawable/ic_telefono&quot;
+                app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+                app:layout_constraintStart_toStartOf=&quot;parent&quot;
+                app:layout_constraintTop_toTopOf=&quot;parent&quot; /&gt;
+
+            &lt;TextView
+                android:id=&quot;@+id/tvLlamada&quot;
+                android:layout_width=&quot;0dp&quot;
+                android:layout_height=&quot;wrap_content&quot;
+                android:layout_marginTop=&quot;6dp&quot;
+                android:gravity=&quot;center&quot;
+                android:maxLines=&quot;2&quot;
+                android:text=&quot;@string/accion_llamada&quot;
+                android:textColor=&quot;@color/pichincha_azul_claro&quot;
+                android:textSize=&quot;@dimen/rapido_texto&quot;
+                app:layout_constraintBottom_toBottomOf=&quot;parent&quot;
+                app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+                app:layout_constraintStart_toStartOf=&quot;parent&quot;
+                app:layout_constraintTop_toBottomOf=&quot;@id/ivLlamada&quot; /&gt;
+        &lt;/androidx.constraintlayout.widget.ConstraintLayout&gt;
+
+        &lt;androidx.constraintlayout.widget.Barrier
+            android:id=&quot;@+id/barreraAcciones&quot;
+            android:layout_width=&quot;wrap_content&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            app:barrierDirection=&quot;bottom&quot;
+            app:constraint_referenced_ids=&quot;accionUbicacion,accionClave,accionLlamada&quot; /&gt;
+
+        &lt;!-- ==================== AVISO DE SEGURIDAD ==================== --&gt;
+
+        &lt;com.google.android.material.card.MaterialCardView
+            android:id=&quot;@+id/cardSeguridad&quot;
+            android:layout_width=&quot;0dp&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            android:layout_marginTop=&quot;20dp&quot;
+            app:cardBackgroundColor=&quot;@color/fondo_amarillo_suave&quot;
+            app:cardCornerRadius=&quot;16dp&quot;
+            app:cardElevation=&quot;0dp&quot;
+            app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+            app:layout_constraintStart_toStartOf=&quot;parent&quot;
+            app:layout_constraintTop_toBottomOf=&quot;@id/barreraAcciones&quot;
+            app:layout_constraintWidth_max=&quot;@dimen/card_max_ancho&quot;
+            app:strokeColor=&quot;@color/borde_amarillo&quot;
+            app:strokeWidth=&quot;1dp&quot;&gt;
+
+            &lt;androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width=&quot;match_parent&quot;
+                android:layout_height=&quot;wrap_content&quot;
+                android:padding=&quot;16dp&quot;&gt;
+
+                &lt;ImageView
+                    android:id=&quot;@+id/ivEscudo&quot;
+                    android:layout_width=&quot;24dp&quot;
+                    android:layout_height=&quot;24dp&quot;
+                    android:contentDescription=&quot;@null&quot;
+                    android:src=&quot;@drawable/ic_candado&quot;
+                    app:layout_constraintStart_toStartOf=&quot;parent&quot;
+                    app:layout_constraintTop_toTopOf=&quot;parent&quot; /&gt;
+
+                &lt;TextView
+                    android:id=&quot;@+id/tvSeguridadTitulo&quot;
+                    android:layout_width=&quot;0dp&quot;
+                    android:layout_height=&quot;wrap_content&quot;
+                    android:layout_marginStart=&quot;10dp&quot;
+                    android:fontFamily=&quot;sans-serif-medium&quot;
+                    android:text=&quot;@string/seguridad_titulo&quot;
+                    android:textColor=&quot;@color/pichincha_azul&quot;
+                    android:textSize=&quot;14sp&quot;
+                    android:textStyle=&quot;bold&quot;
+                    app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+                    app:layout_constraintStart_toEndOf=&quot;@id/ivEscudo&quot;
+                    app:layout_constraintTop_toTopOf=&quot;@id/ivEscudo&quot; /&gt;
+
+                &lt;TextView
+                    android:id=&quot;@+id/tvSeguridadDetalle&quot;
+                    android:layout_width=&quot;0dp&quot;
+                    android:layout_height=&quot;wrap_content&quot;
+                    android:layout_marginStart=&quot;10dp&quot;
+                    android:layout_marginTop=&quot;2dp&quot;
+                    android:lineSpacingExtra=&quot;2dp&quot;
+                    android:text=&quot;@string/seguridad_detalle&quot;
+                    android:textColor=&quot;@color/texto_secundario&quot;
+                    android:textSize=&quot;12sp&quot;
+                    app:layout_constraintBottom_toBottomOf=&quot;parent&quot;
+                    app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+                    app:layout_constraintStart_toEndOf=&quot;@id/ivEscudo&quot;
+                    app:layout_constraintTop_toBottomOf=&quot;@id/tvSeguridadTitulo&quot; /&gt;
+            &lt;/androidx.constraintlayout.widget.ConstraintLayout&gt;
+        &lt;/com.google.android.material.card.MaterialCardView&gt;
+
+        &lt;!-- ==================== PIE ==================== --&gt;
+
+        &lt;TextView
+            android:id=&quot;@+id/tvOtroUsuario&quot;
+            android:layout_width=&quot;0dp&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            android:layout_marginTop=&quot;8dp&quot;
+            android:gravity=&quot;center&quot;
+            android:paddingTop=&quot;12dp&quot;
+            android:paddingBottom=&quot;12dp&quot;
+            android:text=&quot;@string/otro_usuario&quot;
+            android:textColor=&quot;@color/pichincha_azul_claro&quot;
+            android:textSize=&quot;@dimen/footer_texto&quot;
+            android:textStyle=&quot;bold&quot;
+            app:layout_constraintBottom_toTopOf=&quot;@id/tvLegal&quot;
+            app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+            app:layout_constraintStart_toStartOf=&quot;parent&quot;
+            app:layout_constraintTop_toBottomOf=&quot;@id/cardSeguridad&quot;
+            app:layout_constraintVertical_bias=&quot;1.0&quot; /&gt;
+
+        &lt;TextView
+            android:id=&quot;@+id/tvLegal&quot;
+            android:layout_width=&quot;0dp&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            android:gravity=&quot;center&quot;
+            android:paddingTop=&quot;4dp&quot;
+            android:paddingBottom=&quot;4dp&quot;
+            android:text=&quot;@string/legal&quot;
+            android:textColor=&quot;@color/texto_secundario&quot;
+            android:textSize=&quot;11sp&quot;
+            app:layout_constraintBottom_toBottomOf=&quot;parent&quot;
+            app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+            app:layout_constraintStart_toStartOf=&quot;parent&quot; /&gt;
+
+    &lt;/androidx.constraintlayout.widget.ConstraintLayout&gt;
+    &lt;/ScrollView&gt;
+
+    &lt;!-- Refuerzos blancos sobre las barras del sistema (edge-to-edge) --&gt;
+    &lt;View
+        android:id=&quot;@+id/scrimSuperior&quot;
+        android:layout_width=&quot;match_parent&quot;
+        android:layout_height=&quot;0dp&quot;
+        android:background=&quot;@color/white&quot; /&gt;
+
+    &lt;View
+        android:id=&quot;@+id/scrimInferior&quot;
+        android:layout_width=&quot;match_parent&quot;
+        android:layout_height=&quot;0dp&quot;
+        android:layout_gravity=&quot;bottom&quot;
+        android:background=&quot;@color/white&quot; /&gt;
+&lt;/FrameLayout&gt;
+</pre>
+
+  <div class="code-head">
+    <span class="file">res/layout/activity_login.xml</span>
+    <span class="meta">299 líneas · formulario Material 3</span>
+  </div>
+  <pre>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
+&lt;!--
+    Formulario de inicio de sesi&#243;n.
+    Todo el contenido est&#225; restringido con ConstraintLayout. El ancho de la tarjeta
+    tiene un m&#225;ximo para no deformarse en tablets y el ScrollView evita recortes en
+    pantallas peque&#241;as o con el teclado abierto.
+--&gt;
+&lt;FrameLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;
+    xmlns:app=&quot;http://schemas.android.com/apk/res-auto&quot;
+    xmlns:tools=&quot;http://schemas.android.com/tools&quot;
+    android:layout_width=&quot;match_parent&quot;
+    android:layout_height=&quot;match_parent&quot;
+    android:background=&quot;@color/white&quot;&gt;
+
+    &lt;ScrollView
+        android:id=&quot;@+id/scrollLogin&quot;
+        android:layout_width=&quot;match_parent&quot;
+        android:layout_height=&quot;match_parent&quot;
+        android:background=&quot;@color/white&quot;
+        android:clipToPadding=&quot;true&quot;
+        android:fillViewport=&quot;true&quot;
+        android:overScrollMode=&quot;never&quot;
+        tools:context=&quot;.LoginActivity&quot;&gt;
+
+    &lt;androidx.constraintlayout.widget.ConstraintLayout
+        android:id=&quot;@+id/contenidoLogin&quot;
+        android:layout_width=&quot;match_parent&quot;
+        android:layout_height=&quot;wrap_content&quot;
+        android:paddingStart=&quot;@dimen/margen_horizontal&quot;
+        android:paddingTop=&quot;8dp&quot;
+        android:paddingEnd=&quot;@dimen/margen_horizontal&quot;
+        android:paddingBottom=&quot;@dimen/margen_inferior&quot;&gt;
+
+        &lt;!-- ==================== BARRA SUPERIOR ==================== --&gt;
+
+        &lt;ImageButton
+            android:id=&quot;@+id/btnAtras&quot;
+            android:layout_width=&quot;48dp&quot;
+            android:layout_height=&quot;48dp&quot;
+            android:background=&quot;?attr/selectableItemBackgroundBorderless&quot;
+            android:contentDescription=&quot;@string/desc_atras&quot;
+            android:padding=&quot;12dp&quot;
+            android:src=&quot;@drawable/ic_atras&quot;
+            app:layout_constraintStart_toStartOf=&quot;parent&quot;
+            app:layout_constraintTop_toTopOf=&quot;parent&quot; /&gt;
+
+        &lt;!-- ==================== ENCABEZADO ==================== --&gt;
+
+        &lt;ImageView
+            android:id=&quot;@+id/ivLogoLogin&quot;
+            android:layout_width=&quot;64dp&quot;
+            android:layout_height=&quot;64dp&quot;
+            android:layout_marginTop=&quot;4dp&quot;
+            android:contentDescription=&quot;@string/desc_logo&quot;
+            android:src=&quot;@drawable/ic_logo_pichincha&quot;
+            app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+            app:layout_constraintStart_toStartOf=&quot;parent&quot;
+            app:layout_constraintTop_toBottomOf=&quot;@id/btnAtras&quot; /&gt;
+
+        &lt;TextView
+            android:id=&quot;@+id/tvBancoLogin&quot;
+            android:layout_width=&quot;0dp&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            android:layout_marginTop=&quot;8dp&quot;
+            android:fontFamily=&quot;sans-serif-black&quot;
+            android:gravity=&quot;center&quot;
+            android:letterSpacing=&quot;0.04&quot;
+            android:text=&quot;@string/logo_banco&quot;
+            android:textColor=&quot;@color/pichincha_azul&quot;
+            android:textSize=&quot;16sp&quot;
+            app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+            app:layout_constraintStart_toStartOf=&quot;parent&quot;
+            app:layout_constraintTop_toBottomOf=&quot;@id/ivLogoLogin&quot; /&gt;
+
+        &lt;TextView
+            android:id=&quot;@+id/tvLoginTitulo&quot;
+            android:layout_width=&quot;0dp&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            android:layout_marginTop=&quot;26dp&quot;
+            android:fontFamily=&quot;sans-serif-medium&quot;
+            android:gravity=&quot;center&quot;
+            android:text=&quot;@string/login_titulo&quot;
+            android:textColor=&quot;@color/texto_principal&quot;
+            android:textSize=&quot;@dimen/titulo_login&quot;
+            android:textStyle=&quot;bold&quot;
+            app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+            app:layout_constraintStart_toStartOf=&quot;parent&quot;
+            app:layout_constraintTop_toBottomOf=&quot;@id/tvBancoLogin&quot; /&gt;
+
+        &lt;TextView
+            android:id=&quot;@+id/tvLoginSubtitulo&quot;
+            android:layout_width=&quot;0dp&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            android:layout_marginTop=&quot;6dp&quot;
+            android:gravity=&quot;center&quot;
+            android:lineSpacingExtra=&quot;2dp&quot;
+            android:maxLines=&quot;2&quot;
+            android:text=&quot;@string/login_subtitulo&quot;
+            android:textColor=&quot;@color/texto_secundario&quot;
+            android:textSize=&quot;@dimen/subtitulo_login&quot;
+            app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+            app:layout_constraintStart_toStartOf=&quot;parent&quot;
+            app:layout_constraintTop_toBottomOf=&quot;@id/tvLoginTitulo&quot; /&gt;
+
+        &lt;!-- ==================== TARJETA DEL FORMULARIO ==================== --&gt;
+
+        &lt;com.google.android.material.card.MaterialCardView
+            android:id=&quot;@+id/cardLogin&quot;
+            android:layout_width=&quot;0dp&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            android:layout_marginTop=&quot;24dp&quot;
+            app:cardBackgroundColor=&quot;@color/white&quot;
+            app:cardCornerRadius=&quot;20dp&quot;
+            app:cardElevation=&quot;2dp&quot;
+            app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+            app:layout_constraintStart_toStartOf=&quot;parent&quot;
+            app:layout_constraintTop_toBottomOf=&quot;@id/tvLoginSubtitulo&quot;
+            app:layout_constraintWidth_max=&quot;@dimen/card_max_ancho&quot;
+            app:strokeColor=&quot;@color/borde_tarjeta&quot;
+            app:strokeWidth=&quot;1dp&quot;&gt;
+
+            &lt;androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width=&quot;match_parent&quot;
+                android:layout_height=&quot;wrap_content&quot;
+                android:padding=&quot;@dimen/card_padding&quot;&gt;
+
+                &lt;com.google.android.material.textfield.TextInputLayout
+                    android:id=&quot;@+id/tilUsuario&quot;
+                    style=&quot;@style/Widget.Material3.TextInputLayout.OutlinedBox&quot;
+                    android:layout_width=&quot;0dp&quot;
+                    android:layout_height=&quot;wrap_content&quot;
+                    android:hint=&quot;@string/hint_usuario&quot;
+                    app:boxCornerRadiusBottomEnd=&quot;12dp&quot;
+                    app:boxCornerRadiusBottomStart=&quot;12dp&quot;
+                    app:boxCornerRadiusTopEnd=&quot;12dp&quot;
+                    app:boxCornerRadiusTopStart=&quot;12dp&quot;
+                    app:startIconDrawable=&quot;@drawable/ic_persona&quot;
+                    app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+                    app:layout_constraintStart_toStartOf=&quot;parent&quot;
+                    app:layout_constraintTop_toTopOf=&quot;parent&quot;&gt;
+
+                    &lt;com.google.android.material.textfield.TextInputEditText
+                        android:id=&quot;@+id/etUsuario&quot;
+                        android:layout_width=&quot;match_parent&quot;
+                        android:layout_height=&quot;wrap_content&quot;
+                        android:autofillHints=&quot;username&quot;
+                        android:imeOptions=&quot;actionNext&quot;
+                        android:inputType=&quot;text&quot;
+                        android:maxLines=&quot;1&quot;
+                        android:textColor=&quot;@color/texto_principal&quot;
+                        android:textSize=&quot;@dimen/campo_texto&quot; /&gt;
+                &lt;/com.google.android.material.textfield.TextInputLayout&gt;
+
+                &lt;com.google.android.material.textfield.TextInputLayout
+                    android:id=&quot;@+id/tilPassword&quot;
+                    style=&quot;@style/Widget.Material3.TextInputLayout.OutlinedBox&quot;
+                    android:layout_width=&quot;0dp&quot;
+                    android:layout_height=&quot;wrap_content&quot;
+                    android:layout_marginTop=&quot;12dp&quot;
+                    android:hint=&quot;@string/hint_password&quot;
+                    app:boxCornerRadiusBottomEnd=&quot;12dp&quot;
+                    app:boxCornerRadiusBottomStart=&quot;12dp&quot;
+                    app:boxCornerRadiusTopEnd=&quot;12dp&quot;
+                    app:boxCornerRadiusTopStart=&quot;12dp&quot;
+                    app:endIconMode=&quot;password_toggle&quot;
+                    app:startIconDrawable=&quot;@drawable/ic_candado&quot;
+                    app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+                    app:layout_constraintStart_toStartOf=&quot;parent&quot;
+                    app:layout_constraintTop_toBottomOf=&quot;@id/tilUsuario&quot;&gt;
+
+                    &lt;com.google.android.material.textfield.TextInputEditText
+                        android:id=&quot;@+id/etPassword&quot;
+                        android:layout_width=&quot;match_parent&quot;
+                        android:layout_height=&quot;wrap_content&quot;
+                        android:autofillHints=&quot;password&quot;
+                        android:imeOptions=&quot;actionDone&quot;
+                        android:inputType=&quot;textPassword&quot;
+                        android:maxLines=&quot;1&quot;
+                        android:textColor=&quot;@color/texto_principal&quot;
+                        android:textSize=&quot;@dimen/campo_texto&quot; /&gt;
+                &lt;/com.google.android.material.textfield.TextInputLayout&gt;
+
+                &lt;com.google.android.material.checkbox.MaterialCheckBox
+                    android:id=&quot;@+id/cbRecordar&quot;
+                    android:layout_width=&quot;0dp&quot;
+                    android:layout_height=&quot;wrap_content&quot;
+                    android:layout_marginTop=&quot;4dp&quot;
+                    android:checked=&quot;true&quot;
+                    android:text=&quot;@string/recordar_usuario&quot;
+                    android:textColor=&quot;@color/texto_secundario&quot;
+                    android:textSize=&quot;12sp&quot;
+                    app:buttonTint=&quot;@color/pichincha_azul_claro&quot;
+                    app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+                    app:layout_constraintStart_toStartOf=&quot;parent&quot;
+                    app:layout_constraintTop_toBottomOf=&quot;@id/tilPassword&quot; /&gt;
+
+                &lt;TextView
+                    android:id=&quot;@+id/tvOlvido&quot;
+                    android:layout_width=&quot;wrap_content&quot;
+                    android:layout_height=&quot;wrap_content&quot;
+                    android:background=&quot;?attr/selectableItemBackground&quot;
+                    android:paddingTop=&quot;8dp&quot;
+                    android:paddingBottom=&quot;8dp&quot;
+                    android:text=&quot;@string/olvido_password&quot;
+                    android:textColor=&quot;@color/pichincha_azul_claro&quot;
+                    android:textSize=&quot;@dimen/texto_auxiliar&quot;
+                    android:textStyle=&quot;bold&quot;
+                    app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+                    app:layout_constraintTop_toBottomOf=&quot;@id/cbRecordar&quot; /&gt;
+
+                &lt;com.google.android.material.button.MaterialButton
+                    android:id=&quot;@+id/btnIngresar&quot;
+                    style=&quot;@style/Widget.LoginPichincha.Button.Primary&quot;
+                    android:layout_width=&quot;0dp&quot;
+                    android:layout_height=&quot;@dimen/boton_alto&quot;
+                    android:layout_marginTop=&quot;10dp&quot;
+                    android:text=&quot;@string/ingresar&quot;
+                    app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+                    app:layout_constraintStart_toStartOf=&quot;parent&quot;
+                    app:layout_constraintTop_toBottomOf=&quot;@id/tvOlvido&quot; /&gt;
+
+                &lt;ImageView
+                    android:id=&quot;@+id/ivSeguro&quot;
+                    android:layout_width=&quot;14dp&quot;
+                    android:layout_height=&quot;14dp&quot;
+                    android:layout_marginTop=&quot;18dp&quot;
+                    android:contentDescription=&quot;@null&quot;
+                    android:src=&quot;@drawable/ic_candado&quot;
+                    app:layout_constraintBottom_toBottomOf=&quot;parent&quot;
+                    app:layout_constraintStart_toStartOf=&quot;parent&quot;
+                    app:layout_constraintTop_toBottomOf=&quot;@id/btnIngresar&quot; /&gt;
+
+                &lt;TextView
+                    android:id=&quot;@+id/tvSeguro&quot;
+                    android:layout_width=&quot;0dp&quot;
+                    android:layout_height=&quot;wrap_content&quot;
+                    android:layout_marginStart=&quot;6dp&quot;
+                    android:gravity=&quot;center_vertical&quot;
+                    android:text=&quot;@string/conexion_segura&quot;
+                    android:textColor=&quot;@color/texto_secundario&quot;
+                    android:textSize=&quot;11sp&quot;
+                    app:layout_constraintBottom_toBottomOf=&quot;@id/ivSeguro&quot;
+                    app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+                    app:layout_constraintStart_toEndOf=&quot;@id/ivSeguro&quot;
+                    app:layout_constraintTop_toTopOf=&quot;@id/ivSeguro&quot; /&gt;
+            &lt;/androidx.constraintlayout.widget.ConstraintLayout&gt;
+        &lt;/com.google.android.material.card.MaterialCardView&gt;
+
+        &lt;!-- ==================== ENLACES INFERIORES ==================== --&gt;
+
+        &lt;TextView
+            android:id=&quot;@+id/tvRegistro&quot;
+            android:layout_width=&quot;0dp&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            android:layout_marginTop=&quot;18dp&quot;
+            android:background=&quot;?attr/selectableItemBackground&quot;
+            android:gravity=&quot;center&quot;
+            android:paddingTop=&quot;12dp&quot;
+            android:paddingBottom=&quot;12dp&quot;
+            android:text=&quot;@string/registrarme&quot;
+            android:textColor=&quot;@color/pichincha_azul_claro&quot;
+            android:textSize=&quot;14sp&quot;
+            android:textStyle=&quot;bold&quot;
+            app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+            app:layout_constraintStart_toStartOf=&quot;parent&quot;
+            app:layout_constraintTop_toBottomOf=&quot;@id/cardLogin&quot; /&gt;
+
+        &lt;TextView
+            android:id=&quot;@+id/tvAvisoAcademico&quot;
+            android:layout_width=&quot;0dp&quot;
+            android:layout_height=&quot;wrap_content&quot;
+            android:layout_marginTop=&quot;4dp&quot;
+            android:gravity=&quot;center&quot;
+            android:lineSpacingExtra=&quot;2dp&quot;
+            android:maxLines=&quot;2&quot;
+            android:text=&quot;@string/aviso_academico&quot;
+            android:textColor=&quot;@color/texto_secundario&quot;
+            android:textSize=&quot;11sp&quot;
+            app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+            app:layout_constraintStart_toStartOf=&quot;parent&quot;
+            app:layout_constraintTop_toBottomOf=&quot;@id/tvRegistro&quot; /&gt;
+
+    &lt;/androidx.constraintlayout.widget.ConstraintLayout&gt;
+    &lt;/ScrollView&gt;
+
+    &lt;!-- Refuerzos blancos sobre las barras del sistema (edge-to-edge) --&gt;
+    &lt;View
+        android:id=&quot;@+id/scrimSuperior&quot;
+        android:layout_width=&quot;match_parent&quot;
+        android:layout_height=&quot;0dp&quot;
+        android:background=&quot;@color/white&quot; /&gt;
+
+    &lt;View
+        android:id=&quot;@+id/scrimInferior&quot;
+        android:layout_width=&quot;match_parent&quot;
+        android:layout_height=&quot;0dp&quot;
+        android:layout_gravity=&quot;bottom&quot;
+        android:background=&quot;@color/white&quot; /&gt;
+&lt;/FrameLayout&gt;
+</pre>
+</section>
+
+<!-- ==================== 9. PRUEBAS ==================== -->
+<section>
+  <h2><span class="num">9</span>Pruebas realizadas</h2>
+  <p>Se compiló el proyecto con <code>./gradlew assembleDebug</code> y se instaló el APK en un emulador Android 17. Para cada configuración se verificó visualmente la ausencia de recortes, solapamientos y deformaciones.</p>
+
+  <table>
+    <thead><tr><th>Configuración</th><th>Resolución / densidad</th><th>Tamaño lógico</th><th>Resultado</th></tr></thead>
+    <tbody>
+      <tr><td>Teléfono medio</td><td>1080 × 2400 px · 420 dpi</td><td>≈ 411 × 914 dp</td><td>Todo visible sin scroll; proporciones correctas.</td></tr>
+      <tr><td>Teléfono pequeño</td><td>1080 × 1920 px · 480 dpi</td><td>≈ 360 × 640 dp</td><td>Scroll vertical funcional; sin solapamientos.</td></tr>
+      <tr><td>Tablet</td><td>1200 × 1920 px · 240 dpi</td><td>≈ 800 × 1280 dp</td><td>Márgenes ampliados; anchos máximos respetados.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Comprobaciones adicionales</h3>
+  <ul>
+    <li>Navegación de la pantalla principal al formulario y regreso con el botón de retroceso.</li>
+    <li>Validación de campos vacíos y mensaje de ingreso simulado con datos completos.</li>
+    <li>Apertura del teclado en pantalla pequeña: el formulario se desplaza y los campos permanecen accesibles.</li>
+    <li>Cambio de tema claro/oscuro del sistema: la app conserva el tema claro definido y no aplica <em>force dark</em>.</li>
+    <li>Lectura de contenido con TalkBack: los elementos interactivos tienen <code>contentDescription</code> o texto visible.</li>
+  </ul>
+
+  <div class="info">
+    <strong>Nota sobre las capturas.</strong> Las imágenes de este informe se tomaron directamente del emulador mediante <code>adb shell screencap</code>. No se usaron montajes ni maquetas externas.
+  </div>
+</section>
+
+<!-- ==================== 10. CONCLUSIONES ==================== -->
+<section>
+  <h2><span class="num">10</span>Conclusiones</h2>
+  <p>El uso de <strong>ConstraintLayout</strong> permitió construir una pantalla visualmente compleja con una jerarquía plana y sin anidamientos innecesarios. Las cadenas y los pesos resolvieron la distribución horizontal de las tarjetas y los accesos rápidos; las barreras eliminaron el riesgo de solapamiento cuando el texto crece; y los anchos máximos evitaron que la interfaz se deformara en tablets.</p>
+  <p>El <code>ScrollView</code> y los recursos <code>sw600dp</code> completaron la adaptación: la misma pantalla funciona en 360 dp y en 800 dp sin duplicar layouts. La gestión de insets garantizó que el contenido respetara las barras del sistema y el teclado, un aspecto crítico en pantallas pequeñas.</p>
+  <p>Como trabajo futuro se propone incorporar temas oscuros, internacionalización a otros idiomas, pruebas instrumentadas con Espresso y una capa de autenticación simulada con estados de carga y error.</p>
+
+  <div class="callout">
+    <strong>Aprendizaje principal.</strong> Una interfaz responsiva no depende de muchas variantes de layout, sino de restricciones bien definidas: cadenas, pesos, barreras y límites de ancho permiten que un solo XML se adapte a tamaños muy distintos.
+  </div>
+</section>
+
+<!-- ==================== 11. ENLACES ==================== -->
+<section>
+  <h2><span class="num">11</span>Enlaces, créditos y aviso académico</h2>
+
+  <h3>Repositorio</h3>
+  <p><a href="https://github.com/CastroKevine2/LoginPichincha">https://github.com/CastroKevine2/LoginPichincha</a></p>
+  <p>El repositorio incluye el proyecto Android Studio completo, el README, las ocho capturas y este informe en formato PDF.</p>
+
+  <h3>Créditos</h3>
+  <ul>
+    <li>Ilustración de portada basada en <strong>«Mobile testing»</strong> de <a href="https://undraw.co">unDraw</a>, recoloreada a la paleta del proyecto.</li>
+    <li>Iconos vectoriales propios, inspirados en Material Symbols.</li>
+    <li>Tipografías del sistema Android (Roboto / sans-serif).</li>
+  </ul>
+
+  <h3>Aviso académico y de marcas</h3>
+  <p>Este documento y el proyecto asociado fueron elaborados con fines exclusivamente educativos. <strong>No existe afiliación, patrocinio ni respaldo de Banco Pichincha.</strong> El nombre, los colores y el logotipo se utilizan como referencia visual para una práctica de diseño de interfaces. La aplicación no realiza autenticación, no transmite datos y no se conecta a servidores bancarios.</p>
+
+  <div class="signature">
+    <strong>Kevin Castro</strong><br>
+    Proyecto académico de diseño de interfaces móviles<br>
+    Repositorio: github.com/CastroKevine2/LoginPichincha · Noviembre de 2026
+  </div>
+</section>
+
+</body>
+</html>
+

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Márgenes generales -->
+    <dimen name="margen_horizontal">24dp</dimen>
+    <dimen name="margen_superior">24dp</dimen>
+    <dimen name="margen_inferior">28dp</dimen>
+    <dimen name="espacio_entre_bloques">20dp</dimen>
+
+    <!-- Encabezado -->
+    <dimen name="logo_tamano">44dp</dimen>
+    <dimen name="logo_texto">21sp</dimen>
+    <dimen name="version_texto">13sp</dimen>
+
+    <!-- Ilustración y aviso -->
+    <dimen name="hero_max_ancho">380dp</dimen>
+    <dimen name="seguridad_texto">13sp</dimen>
+
+    <!-- Tarjetas de métodos de acceso -->
+    <dimen name="tarjeta_metodo_min_alto">124dp</dimen>
+    <dimen name="icono_metodo">38dp</dimen>
+    <dimen name="metodo_texto">12sp</dimen>
+
+    <!-- Accesos rápidos -->
+    <dimen name="icono_rapido">28dp</dimen>
+    <dimen name="rapido_texto">12sp</dimen>
+    <dimen name="footer_texto">14sp</dimen>
+
+    <!-- Formulario -->
+    <dimen name="card_max_ancho">460dp</dimen>
+    <dimen name="card_padding">22dp</dimen>
+    <dimen name="titulo_login">28sp</dimen>
+    <dimen name="subtitulo_login">14sp</dimen>
+    <dimen name="campo_texto">15sp</dimen>
+    <dimen name="boton_alto">52dp</dimen>
+    <dimen name="boton_texto">16sp</dimen>
+    <dimen name="texto_auxiliar">13sp</dimen>
+</resources>
