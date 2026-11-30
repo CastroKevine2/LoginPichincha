@@ -8,7 +8,7 @@
 
     <!-- Encabezado -->
     <dimen name="logo_tamano">44dp</dimen>
-    <dimen name="logo_texto">21sp</dimen>
+    <dimen name="logo_texto">16sp</dimen>
     <dimen name="version_texto">13sp</dimen>
 
     <!-- Ilustración y aviso -->

@@ -3,7 +3,7 @@
     <string name="app_name">Banco Pichincha</string>
 
     <!-- Pantalla principal -->
-    <string name="logo_banco">BANCO PICHINCHA</string>
+    <string name="logo_banco">BANCO\nPICHINCHA</string>
     <string name="version_app">Versión: 9.5.0</string>
     <string name="aviso_seguridad">Cuida tus contraseñas, no las compartas con nadie.</string>
     <string name="metodo_usuario">Usuario y\ncontraseña</string>

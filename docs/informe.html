@@ -374,7 +374,7 @@
   </table>
 
   <h3>Adaptación académica</h3>
-  <p>La pantalla se reconstruyó desde cero con recursos propios. El logotipo es un vector que representa una «P» blanca sobre fondo amarillo; la ilustración se basa en un recurso abierto de unDraw recoloreado a la paleta del banco. Los textos se mantienen en español y las acciones conservan la intención original.</p>
+  <p>La pantalla se reconstruyó desde cero con recursos propios. El logotipo es un vector que reproduce el emblema de Banco Pichincha: una «P» geométrica azul sobre un cuadrado amarillo con la esquina inferior izquierda redondeada. La ilustración se basa en un recurso abierto de unDraw recoloreado a la paleta del banco. Los textos se mantienen en español y las acciones conservan la intención original.</p>
   <p>El acceso con usuario y contraseña abre una segunda pantalla con el formulario. Los demás métodos y accesos muestran un mensaje emergente que aclara que se trata de una función demostrativa.</p>
 </section>
 
@@ -452,7 +452,7 @@
 
   <h3>5.1 Pantalla principal</h3>
   <ul>
-    <li><strong>Encabezado:</strong> <code>ImageView</code> del logotipo y <code>TextView</code> «BANCO PICHINCHA» en una cadena horizontal empaquetada; debajo, la versión.</li>
+    <li><strong>Encabezado:</strong> <code>ImageView</code> del emblema y <code>TextView</code> «BANCO / PICHINCHA» en dos líneas, dentro de una cadena horizontal empaquetada; debajo, la versión.</li>
     <li><strong>Ilustración:</strong> <code>ImageView</code> con relación de aspecto 4:3, ancho máximo de 380 dp (560 dp en tablet) y escala <code>fitCenter</code>.</li>
     <li><strong>Aviso de seguridad:</strong> texto centrado de hasta dos líneas.</li>
     <li><strong>Tres métodos de acceso:</strong> <code>MaterialCardView</code> con estilo outlined, icono vectorial y etiqueta de dos líneas. La tarjeta de usuario abre el formulario.</li>
@@ -568,7 +568,7 @@
 
   <div class="code-head">
     <span class="file">res/layout/activity_main.xml</span>
-    <span class="meta">519 líneas · ConstraintLayout + ScrollView</span>
+    <span class="meta">521 líneas · ConstraintLayout + ScrollView</span>
   </div>
   <pre>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
 &lt;!--
@@ -627,9 +627,11 @@
             android:layout_height=&quot;wrap_content&quot;
             android:layout_marginStart=&quot;10dp&quot;
             android:fontFamily=&quot;sans-serif-black&quot;
-            android:gravity=&quot;center_vertical&quot;
-            android:letterSpacing=&quot;0.02&quot;
-            android:maxLines=&quot;1&quot;
+            android:gravity=&quot;center_vertical|start&quot;
+            android:includeFontPadding=&quot;false&quot;
+            android:letterSpacing=&quot;0.06&quot;
+            android:lineSpacingExtra=&quot;1dp&quot;
+            android:maxLines=&quot;2&quot;
             android:text=&quot;@string/logo_banco&quot;
             android:textColor=&quot;@color/pichincha_azul&quot;
             android:textSize=&quot;@dimen/logo_texto&quot;
@@ -1093,7 +1095,7 @@
 
   <div class="code-head">
     <span class="file">res/layout/activity_login.xml</span>
-    <span class="meta">299 líneas · formulario Material 3</span>
+    <span class="meta">303 líneas · formulario Material 3</span>
   </div>
   <pre>&lt;?xml version=&quot;1.0&quot; encoding=&quot;utf-8&quot;?&gt;
 &lt;!--
@@ -1145,29 +1147,33 @@
 
         &lt;ImageView
             android:id=&quot;@+id/ivLogoLogin&quot;
-            android:layout_width=&quot;64dp&quot;
-            android:layout_height=&quot;64dp&quot;
-            android:layout_marginTop=&quot;4dp&quot;
+            android:layout_width=&quot;56dp&quot;
+            android:layout_height=&quot;56dp&quot;
+            android:layout_marginTop=&quot;8dp&quot;
             android:contentDescription=&quot;@string/desc_logo&quot;
             android:src=&quot;@drawable/ic_logo_pichincha&quot;
-            app:layout_constraintEnd_toEndOf=&quot;parent&quot;
+            app:layout_constraintEnd_toStartOf=&quot;@id/tvBancoLogin&quot;
+            app:layout_constraintHorizontal_chainStyle=&quot;packed&quot;
             app:layout_constraintStart_toStartOf=&quot;parent&quot;
             app:layout_constraintTop_toBottomOf=&quot;@id/btnAtras&quot; /&gt;
 
         &lt;TextView
             android:id=&quot;@+id/tvBancoLogin&quot;
-            android:layout_width=&quot;0dp&quot;
+            android:layout_width=&quot;wrap_content&quot;
             android:layout_height=&quot;wrap_content&quot;
-            android:layout_marginTop=&quot;8dp&quot;
+            android:layout_marginStart=&quot;10dp&quot;
             android:fontFamily=&quot;sans-serif-black&quot;
-            android:gravity=&quot;center&quot;
-            android:letterSpacing=&quot;0.04&quot;
+            android:gravity=&quot;center_vertical|start&quot;
+            android:includeFontPadding=&quot;false&quot;
+            android:letterSpacing=&quot;0.06&quot;
+            android:lineSpacingExtra=&quot;1dp&quot;
             android:text=&quot;@string/logo_banco&quot;
             android:textColor=&quot;@color/pichincha_azul&quot;
             android:textSize=&quot;16sp&quot;
+            app:layout_constraintBottom_toBottomOf=&quot;@id/ivLogoLogin&quot;
             app:layout_constraintEnd_toEndOf=&quot;parent&quot;
-            app:layout_constraintStart_toStartOf=&quot;parent&quot;
-            app:layout_constraintTop_toBottomOf=&quot;@id/ivLogoLogin&quot; /&gt;
+            app:layout_constraintStart_toEndOf=&quot;@id/ivLogoLogin&quot;
+            app:layout_constraintTop_toTopOf=&quot;@id/ivLogoLogin&quot; /&gt;
 
         &lt;TextView
             android:id=&quot;@+id/tvLoginTitulo&quot;
@@ -1464,4 +1470,5 @@
 
 </body>
 </html>
+
 

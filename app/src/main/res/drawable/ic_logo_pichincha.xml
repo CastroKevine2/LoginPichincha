@@ -2,17 +2,16 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="48dp"
     android:height="48dp"
-    android:viewportWidth="48"
-    android:viewportHeight="48">
+    android:viewportWidth="108"
+    android:viewportHeight="108">
 
-    <!-- Cuadrado amarillo de la marca -->
+    <!-- Cuadrado amarillo con la esquina inferior izquierda redondeada -->
     <path
         android:fillColor="@color/pichincha_amarillo"
-        android:pathData="M8,0 L40,0 A8,8 0 0 1 48,8 L48,40 A8,8 0 0 1 40,48 L8,48 A8,8 0 0 1 0,40 L0,8 A8,8 0 0 1 8,0 Z" />
+        android:pathData="M0,0 H108 V108 H30 C13.4,108 0,94.6 0,78 Z" />
 
-    <!-- Letra P estilizada -->
+    <!-- «P» geométrica azul: barra superior y asta derecha -->
     <path
-        android:fillColor="@color/white"
-        android:fillType="evenOdd"
-        android:pathData="M16,10 L26,10 C31.5,10 36,14.5 36,20 C36,25.5 31.5,30 26,30 L21,30 L21,38 L16,38 Z M21,15 L26,15 C28.8,15 31,17.2 31,20 C31,22.8 28.8,25 26,25 L21,25 Z" />
+        android:fillColor="@color/pichincha_azul"
+        android:pathData="M54,18 H88 V58 H74 V32 H54 Z" />
 </vector>

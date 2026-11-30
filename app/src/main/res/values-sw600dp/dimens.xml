@@ -7,7 +7,7 @@
     <dimen name="espacio_entre_bloques">36dp</dimen>
 
     <dimen name="logo_tamano">56dp</dimen>
-    <dimen name="logo_texto">28sp</dimen>
+    <dimen name="logo_texto">21sp</dimen>
     <dimen name="version_texto">16sp</dimen>
 
     <dimen name="hero_max_ancho">560dp</dimen>

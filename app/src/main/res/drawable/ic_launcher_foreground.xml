@@ -4,8 +4,8 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+    <!-- «P» geométrica centrada para el icono adaptativo -->
     <path
-        android:fillColor="@color/white"
-        android:fillType="evenOdd"
-        android:pathData="M38,30 L56,30 C67,30 76,39 76,50 C76,61 67,70 56,70 L46,70 L46,84 L38,84 Z M46,40 L56,40 C62,40 67,44.5 67,50 C67,55.5 62,60 56,60 L46,60 Z" />
+        android:fillColor="@color/pichincha_azul"
+        android:pathData="M37,31 H74 V77 H59 V46 H37 Z" />
 </vector>
